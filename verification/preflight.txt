@@ -1,0 +1,14 @@
+derived result_origin: source-based
+CLEAN: the derived origin label is honest for every compared statement; counts agree.
+PASS name, statement and source consistency checks
+PASS upstream formalization.yaml v0.4 schema
+PASS classification codes, source types, license, title and author in the README, metadata and paper
+PASS 9 pinned dependency revisions and matching Mathlib toolchain
+PASS identical definitions in Challenge and Solution
+PASS 3 Lean sources, module headers, size limits, four Challenge placeholders and no solution placeholders
+PASS every Lean source, toolchain, manifest, Lakefile and comparator configuration match the clean build byte for byte
+PASS four aligned statements, permitted solution axioms and six local checkers on exported modules
+PASS example and dimension thresholds verified in Python 3.10 and 3.11
+PASS manual workflow syntax, commit pin, request identifier and comparator path
+PASS no private file paths in the source, documentation or logs
+These local checks exclude the official Linux sandbox, rendering and editorial review.

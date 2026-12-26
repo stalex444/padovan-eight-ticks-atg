@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PadovanWire.middle_letter",
+    "PadovanWire.exact_gap",
+    "PadovanWire.price_resolution",
+    "PadovanWire.eight_ticks"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

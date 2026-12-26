@@ -1,0 +1,150 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,booktabs,xcolor,geometry,hyperref}
+\geometry{top=.72in,bottom=.82in,left=.92in,right=.92in,footskip=.42in}
+\definecolor{ink}{HTML}{142D42}\definecolor{teal}{HTML}{016C68}\definecolor{slate}{HTML}{425F74}
+\definecolor{mist}{HTML}{EAF6F3}\definecolor{rust}{HTML}{A54323}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={Eight ticks for Padovan counts from ATG wire prices},pdfauthor={Stephanie Alexander}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\linespread{1.052}\raggedbottom
+\newcommand{\sect}[1]{\par\vspace{4pt}{\large\bfseries\color{teal}#1\par}\nobreak\vspace{-4pt}}
+\newcommand{\topline}[2]{\noindent{\small\color{teal}COMBINATORICS ON WORDS \quad / \quad #1\hfill #2 \enspace / \enspace 04}\par\vspace{-5pt}{\color{teal}\rule{\linewidth}{.65pt}}\par\vspace{3pt}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\footnotehere}[1]{\vfill{\small\color{slate}#1\par}}
+\newcommand{\titleline}[1]{{\LARGE\bfseries #1\par}\vspace{1pt}}
+\newcommand{\baseurl}{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints}
+\newcommand{\word}[1]{\texttt{#1}}
+\newcommand{\labelhead}[1]{\textbf{\color{teal}#1}}
+\pagestyle{empty}
+\begin{document}
+\color{ink}\topline{26 DECEMBER 2026}{01}
+\titleline{Eight ticks for Padovan counts from ATG wire prices}
+{\large\color{slate}Stephanie Alexander\par}
+\sect{One price, three counts}
+How precisely must we measure the length of a substituted word to recover how many times each symbol occurred? The answer can be independent of the number of letters in the original word. For the Padovan substitution, two blocks of just four letters determine the exact worst case over all lengths.
+
+Let $\rho>1$ solve $\rho^3=\rho+1$. A legal word is a contiguous factor of some $S^k(0)$, where $k\ge0$ and
+\[
+  S(0)=1,\qquad S(1)=2,\qquad S(2)=01.
+\]
+Place the letters end to end with lengths $1,\rho,\rho^2$. One tick applies $S$ to every letter. The endpoint after $n$ ticks lies a distance $L_n(w)$ from the origin. In arithmetic tensor geometry (ATG), a binary wire between these sites has price $L_n(w)$.
+
+\panel{\labelhead{Sharp resolution theorem.} For every $n\ge0$, among all equal-length legal pairs with different count vectors, the minimum absolute difference in binary prices is
+\[
+  \boxed{\displaystyle \rho^n(\rho-1)^2=\frac{\rho^n}{\rho^8}} .
+\]
+Consequently a unit price interval determines the counts, given the original word length, for every grid offset exactly when $n\ge8$. Each interval includes its left endpoint and excludes its right endpoint.}
+
+\sect{The two blocks that make eight necessary}
+Both \word{1121} and \word{2201} occur in $S^9(0)=\word{011212201}$. Their counts are $(0,3,1)$ and $(1,1,2)$. The table displays rounded values of their exact binary prices.
+\begin{center}
+\begin{tabular}{@{}r r r r l@{}}
+\toprule
+Tick & \word{1121} & \word{2201} & Gap & Unit bins with origin zero\\
+\midrule
+7 & 41.015 & 41.770 & 0.755 & Both in $[41,42)$\\
+8 & 54.334 & 55.334 & 1.000 & Bins 54 and 55\\
+\bottomrule
+\end{tabular}
+\end{center}
+At tick eight the gap is exactly one. The proof on the next two pages rules out a smaller nonzero gap even for arbitrarily long legal words.
+\footnotehere{The target is the three letter counts. Two words with identical counts have the same price at every tick. The observer knows the original length, tick, unit and grid.}
+
+\newpage
+\topline{UNIFORM BALANCE}{02}
+\titleline{Why arbitrarily long words stay under control}
+For a word $w$ write $a,b,c$ for its counts of $0,1,2$ respectively, and $|w|$ for their sum. We show that two legal words of equal length differ in $b$ by at most six. It suffices to control one coordinate.
+
+\sect{The contribution of one incomplete image}
+Put $f=\rho^2-\rho$ and $D(w)=b-f|w|$. Write $e_j=D(S^j(0))$. The first three iterates are the single letters, so the recurrence from $S^3(0)=01$ gives
+\[
+ e_0=-f,\quad e_1=1-f,\quad e_2=-f,\qquad e_{j+3}=e_j+e_{j+1}.
+\]
+A prefix of a substituted word consists of complete images followed by either nothing or the first $0$ of the image $01$. A factor is obtained by subtracting one prefix from a longer prefix of the same word, in the sense of letter counts. The two incomplete images therefore contribute at most one copy of $|e_0|$ to the absolute discrepancy.
+
+Repeat this decomposition on the two shorter prefixes. At depth $j$ a leftover $0$ has undergone $j$ substitutions. Its contribution is $e_j$, and the two leftovers have difference $0$ or $\pm e_j$. At the seed the possible prefixes are empty and $0$. Thus a factor of $S^k(0)$ satisfies
+\[
+ |D(w)|\le B_{k+1}, \qquad B_m=\sum_{0\le j<m}|e_j|.
+\]
+
+\sect{A finite bound valid at every depth}
+The cubic and the first three values give the secondary identity
+\[
+ e_{j+9}=(5-3\rho^2)e_j+(4-3\rho)e_{j+1}.
+\]
+One can check it for $j=0,1,2$ by reducing powers with $\rho^3=\rho+1$. Both sides then follow the same recurrence. Substitution of the rational bounds $1.3247179572<\rho<1.3247179573$ gives $B_9<2.45$ and bounds the two coefficient magnitudes by $0.265$ and $0.026$. For every $m\ge0$ this yields
+\[
+ B_{m+9}\le B_9+0.265B_m+0.026B_{m+1}.
+\]
+Since $2.45+0.291\cdot3.48<3.48$, induction gives $B_j<3.48$ for every $j$.
+
+\panel{\labelhead{Middle-letter bound.} At equal length the terms $f|w|$ cancel. The two counts of $1$ differ by less than $6.96$. Their difference is an integer, so its absolute value is at most six.}
+\footnotehere{The rational bounds are sufficient estimates in the proof. Sharpness is asserted for the price gap and the bin width.}
+
+\newpage
+\topline{EXACT GAP AND ATG}{03}
+\titleline{From a count bound to a sharp price}
+At tick zero the length is $A(w)=a+b\rho+c\rho^2$. Substitution sends the counts to $(c,a+c,b)$, so $A(Sw)=\rho A(w)$ and $L_n(w)=\rho^n A(w)$.
+
+\sect{A discrete obstruction to smaller gaps}
+For two equal-length factors let $B,C$ be the signed differences in their counts of $1,2$. Their difference in the count of $0$ is $-B-C$. Swap the two factors if needed so $C\ge0$. Then
+\[
+ A(u)-A(v)=(\rho-1)\bigl(B+(\rho+1)C\bigr),\qquad |B|\le6.
+\]
+Suppose the second factor had absolute value strictly less than $\rho-1$. With $1<\rho<4/3$ the possible cases reduce to the following.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$C$ & Necessary condition or bound & Consequence\\
+\midrule
+0 & $|B|<\rho-1<1$ & Counts agree\\
+1 & $-2\rho<B<-2$ & No integer $B$\\
+2 & $-3\rho-1<B<-\rho-3$ & No integer $B$\\
+$\ge3$ & $B+(\rho+1)C\ge3(\rho-1)$ & Too large\\
+\bottomrule
+\end{tabular}
+\end{center}
+Distinct counts therefore give a gap at least $(\rho-1)^2$. For \word{2201} minus \word{1121}, the differences are $B=-2$ and $C=1$. This realizes equality. Finally
+\[
+  (x^2-x+1)(x^3-x-1)=x^5-x^4-1
+\]
+implies $\rho^4(\rho-1)=1$. The gap scales to $\rho^n/\rho^8$ at tick $n$.
+
+\sect{The exact ATG comparison}
+The two-site weight in arithmetic tensor geometry for a shared index of dimension $d$ is distance times $\log_2 d$ [1, 2]. Apply it to the origin and the endpoint of $S^n(w)$. For the empty word use the zero cost of coincident sites. The smallest separation in price is the binary gap multiplied by $\log_2 d$.
+
+\panel{For $d\ge2$ and $h>0$, every translated price grid of width $h$ resolves counts at every original length if and only if
+\[
+          h\le \frac{\rho^n}{\rho^8}\log_2 d.
+\]
+A half-open bin cannot contain two prices separated by its width. For a larger width, start a bin at the lower witness price to get a collision.}
+\footnotehere{Taking $d=2$ and $h=1$ gives $n\ge8$. The positive root is unique since the cubic increases strictly above one and changes sign between one and two.}
+
+\newpage
+\topline{INTERPRETATION AND SOURCES}{04}
+\titleline{What the wire price tells us}
+A binary wire costs its length. A higher-dimensional shared index changes the separation of the prices. For unit bins the same two witness words give the following examples, all consequences of the width theorem.
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+Index dimension & $\log_2 d$ & First uniform tick & Comparison\\
+\midrule
+2 & 1 & 8 & $1=\rho^0$\\
+4 & 2 & 6 & $\rho^2<2<\rho^3$\\
+8 & 3 & 5 & $\rho^3<3<\rho^4$\\
+16 & 4 & 4 & $\rho^4<4<\rho^5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The index dimension specifies the wire whose price is observed. It does not specify the number of bits required to store the displayed bin index. The theorem allows an unbounded display range and assumes a calibrated grid. No reconstruction of letter order or error guarantee for independently perturbed measurements follows.
+
+\sect{Relation to other work}
+The plastic substitution and its inflation lengths occur in the tiling literature [3]. General balance theory relates the spread of letter counts to the substitution spectrum [4]. Here a quantitative bound on one letter excludes smaller gaps in the projected count lattice. A specific legal pair attains the bound for all substitution depths. The proof concerns the spacing of distinct prices, a different question from counting distinct sums at a fixed length [5].
+
+\sect{Sources}
+{\small
+[1] OpenAI. \href{\baseurl/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L175-L191}{\emph{Arithmetic tensor geometry}} (11 December 2026). Introductory definition of weighted wires, with binary logarithms.\par
+[2] OpenAI. \href{\baseurl/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex\#L39-L47}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}} (24 November 2026). Theorem 1.1, Euclidean prices.\par
+[3] M. Baake and U. Grimm. \href{https://arxiv.org/abs/1904.08285}{\emph{Diffraction of a model set with complex windows}} (2019), pp. 1--2.\par
+[4] B. Adamczewski. \href{https://doi.org/10.1016/S0304-3975(03)00092-6}{\emph{Balances for fixed points of primitive substitutions}}. Theoretical Computer Science 307 (2003), 47--75, Theorem 13.\par
+[5] G. Banero. \href{https://arxiv.org/abs/1209.4691}{\emph{On additive complexity of infinite words}} (2012), introduction.\par}
+\footnotehere{The Lean project verifies the four statements in \word{Challenge.lean}. The external ATG price theorem supplies the mathematical interpretation. Stephanie Alexander directed the research. OpenAI Codex (GPT-6) assisted with derivation, Lean proofs, checks and exposition.}
+\end{document}

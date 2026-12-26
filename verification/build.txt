@@ -1,0 +1,12 @@
+⚠ [8931/8936] Built Challenge (3.3s)
+warning: Challenge.lean:74:8: declaration uses `sorry`
+warning: Challenge.lean:82:8: declaration uses `sorry`
+warning: Challenge.lean:95:8: declaration uses `sorry`
+warning: Challenge.lean:103:8: declaration uses `sorry`
+✔ [8933/8936] Built Solution (4.9s)
+ℹ [8935/8936] Built Axioms (2.1s)
+info: Axioms.lean:4:0: 'PadovanWire.middle_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:5:0: 'PadovanWire.exact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:6:0: 'PadovanWire.price_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:7:0: 'PadovanWire.eight_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8936 jobs).

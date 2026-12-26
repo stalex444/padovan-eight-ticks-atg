@@ -1,0 +1,131 @@
+version: "v0.4"
+project:
+  name: "Eight ticks for Padovan counts from ATG wire prices"
+  description: >-
+    Consider all contiguous factors of all iterates of 0 under the
+    substitution 0 → 1, 1 → 2, 2 → 01. Give the letters lengths 1, ρ, ρ²,
+    where ρ > 1 satisfies ρ³ = ρ + 1. After n simultaneous substitutions
+    price a shared index of dimension d ≥ 2 between the origin and the
+    endpoint of the resulting word by the two-site rule of arithmetic
+    tensor geometry (ATG), distance times log₂ d. For equal original
+    lengths and distinct letter counts the minimum binary price gap over
+    all lengths is ρⁿ/ρ⁸, attained by 2201 and 1121 at every n. A bound on
+    the discrepancy of the number of 1s excludes any smaller gap. Given
+    the original length, a half-open price bin of width h > 0 determines
+    all three counts at every grid offset exactly when h ≤ (ρⁿ/ρ⁸) log₂ d.
+    With a binary index and unit bins the first uniform tick is eight.
+    The recovered data are the counts. Letter order is invisible to this price.
+  authors: ["Stephanie Alexander"]
+  responsible_maintainers: ["Stephanie Alexander"]
+  license: "MIT"
+classification:
+  arxiv: ["math.CO", "math.DS"]
+  msc2020: ["68R15", "37B10", "11R06"]
+sources:
+  - title: "Eight ticks at every length and the comparison of rounded Padovan totals"
+    authors: ["Stephanie Alexander"]
+    type: "other"
+    id: "Stephanie Alexander, private research note, 26 December 2026, TraceChecks.md"
+    location: "Uniform statement and How the length restriction disappeared"
+    relationship: "formalizes"
+    note: >-
+      The original note records the discrepancy argument, the sharp gap
+      and the binary unit-width threshold. The included paper
+      (paper/Padovan_Eight_Ticks_ATG.pdf, pp. 1–3) gives a self-contained
+      account and extends the observation rule to arbitrary positive bin
+      widths and shared index dimensions. The separate trace and rounding
+      results of the original note are outside this submission.
+  - title: "Arithmetic tensor geometry"
+    authors: ["OpenAI"]
+    type: "paper"
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L175-L191"
+    location: "11 December 2026, introduction, wire weights and binary logarithms"
+    relationship: "adapts"
+    note: >-
+      The price_resolution theorem specializes the weight to an index
+      shared by two sites on a line. The placement, quantization and
+      sharp resolution result are supplied in this project.
+  - title: "Euclidean geometry in the asymptotic spectrum of tensors"
+    authors: ["OpenAI"]
+    type: "paper"
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L39-L47"
+    location: "24 November 2026, Theorem 1.1"
+    relationship: "adapts"
+    note: >-
+      We take the two-site Euclidean price as a definition in this
+      setting. This project does not prove the tensor spectrum theorem.
+  - title: "Diffraction of a model set with complex windows"
+    authors: ["Michael Baake", "Uwe Grimm"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1904.08285"
+    location: "Pages 1–2"
+    relationship: "background"
+    note: "Plastic substitution and tile lengths after relabelling."
+  - title: "Balances for fixed points of primitive substitutions"
+    authors: ["Boris Adamczewski"]
+    type: "paper"
+    id: "https://doi.org/10.1016/S0304-3975(03)00092-6"
+    location: "Theoretical Computer Science 307 (2003), 47–75, Theorem 13"
+    relationship: "background"
+    note: "General balance theory. The proof here obtains explicit bounds directly."
+  - title: "On additive complexity of infinite words"
+    authors: ["Graham Banero"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1209.4691"
+    location: "Introduction"
+    relationship: "background"
+    note: "Counting distinct sums at fixed length is related to the spacing question."
+related_formalizations:
+  - id: "Stephanie Alexander, PadovanBalance.lean and PadovanUniform.lean, 26 December 2026"
+    relationship: "adapts"
+    note: >-
+      The author's research modules supply the discrepancy and lattice
+      arguments and the binary result. This standalone development removes
+      the auxiliary complex-root and trace hypotheses, implements prices
+      on the actual iterates, and proves the width criterion for every
+      index dimension d ≥ 2. All proofs are included.
+  - id: "https://github.com/stalex444/padovan-atg-wire-prices"
+    relationship: "other"
+    note: "The earlier three-site project studies ordered sums and rounding to a later length. No code is imported from it."
+status:
+  scope: >-
+    Four statements for legal factors with equal original lengths.
+    The scaling identity also holds for arbitrary words. The only proof
+    placeholders are the four targets required in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "Codex"
+      tool_setup: >-
+        Stephanie Alexander directed the investigation. Codex assisted
+        with the earlier mathematical argument and Lean proofs, prepared
+        the standalone proof and dimension extension, compiled and checked
+        the solution, ran example computations and drafted the paper,
+        README and metadata.
+      prompting_notes: >-
+        The author asked for a complete formalization of the uniform
+        eight-tick result with its connection to arithmetic tensor geometry.
+  notes: "The finite examples illustrate the general theorem. The proof does not rely on a numerical experiment."
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: "Automated local build, axiom and comparison checks. No independent human review or claim of priority."
+fidelity:
+  divergences: >-
+    The observation model assumes the original length, tick, dimension,
+    scale and grid are known. The rule is exact half-open bin membership
+    with no restriction on display range. The theorem concerns all grid
+    offsets together. It asserts no sharp threshold separately for each
+    length, recovery of order, robustness under extra noise or unique
+    selection of the substitution by ATG.
+alignment:
+  namespace: "PadovanWire"
+  statements:
+    - {source: "README, Middle-letter bound", lean: "PadovanWire.middle_letter", module: "Solution", status: "proved"}
+    - {source: "README, Sharp gap", lean: "PadovanWire.exact_gap", module: "Solution", status: "proved"}
+    - {source: "README, ATG price resolution", lean: "PadovanWire.price_resolution", module: "Solution", status: "proved"}
+    - {source: "README, Eight ticks", lean: "PadovanWire.eight_ticks", module: "Solution", status: "proved"}

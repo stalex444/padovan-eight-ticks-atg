@@ -1,0 +1,8 @@
+S^9(0) = 011212201
+n    1121    2201     gap   bins at origin zero
+7  41.015  41.770  0.755     41  41
+8  54.334  55.334  1.000     54  55
+d =  2   first uniform tick = 8
+d =  4   first uniform tick = 6
+d =  8   first uniform tick = 5
+d = 16   first uniform tick = 4
